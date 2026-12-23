@@ -1,0 +1,27 @@
+# ============================================================================
+# FINAUSENTRY - Git Ignore Rules
+# ============================================================================
+
+# Maven / Java Build Artifacts
+backend/target/
+*.jar
+*.war
+*.ear
+*.class
+*.log
+
+# Node.js / React Frontend Artifacts
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+.env
+.env.local
+.env.*.local
+
+# IDE & Editor Files
+.idea/
+*.iml
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
