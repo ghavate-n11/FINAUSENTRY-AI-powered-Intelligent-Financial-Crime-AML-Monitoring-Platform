@@ -1,590 +1,418 @@
-<<<<<<< HEAD
 # 🛡️ FINAUSENTRY
+ 
 ### AI-Powered Intelligent Financial Crime & Anti-Money Laundering (AML) Monitoring Platform
-
-<p align="center">
-  <strong>Detect Financial Threats. Analyze Risk. Protect Financial Trust.</strong>
-</p>
-
-
-## 📌 Project Overview
-
-=======
-🛡️ FINAUSENTRY
-AI-Powered Intelligent Financial Crime & Anti-Money Laundering (AML) Monitoring Platform
-Detect Financial Threats. Analyze Risk. Protect Financial Trust.
-
-📌 Project Overview
->>>>>>> ab5a06a (Backend and Frontend part added)
-FINAUSENTRY is a proposed intelligent financial crime monitoring platform designed to identify suspicious financial transactions, analyze potential fraud risks, and support Anti-Money Laundering (AML) monitoring.
-
-The project aims to combine Java-based enterprise application development with Artificial Intelligence to create a centralized financial monitoring and investigation solution.
-
-The development process is divided into three initial phases:
-
-<<<<<<< HEAD
-1. **Phase 1 – Requirement Analysis**
-2. **Phase 2 – System Design & Architecture**
-3. **Phase 3 – Project Planning & Development Strategy**
-
+ 
+> **Detect Financial Threats. Analyze Risk. Protect Financial Trust.**
+ 
+FINAUSENTRY screens financial transactions in real time, scores each one for money-laundering and fraud risk, raises alerts for suspicious activity, and gives analysts and compliance officers a workflow to investigate cases and recommend Suspicious Activity Reports (SARs). An optional AI assistant answers analyst questions using live database figures.
+ 
+FINAUSENTRY is a decision-support tool. Risk scores are explainable, rule-based results, and every final decision is made by a person.
+ 
 ---
-
-# 📋 PHASE 1: REQUIREMENT ANALYSIS
-
-## 1.1 Problem Statement
-
-=======
-Phase 1 – Requirement Analysis
-Phase 2 – System Design & Architecture
-Phase 3 – Project Planning & Development Strategy
-📋 PHASE 1: REQUIREMENT ANALYSIS
-1.1 Problem Statement
->>>>>>> ab5a06a (Backend and Frontend part added)
-Financial institutions process a large volume of transactions every day. Identifying unusual financial activities, potential fraud patterns, and suspicious transactions can be challenging without effective monitoring systems.
-
-Traditional monitoring approaches may require significant manual effort and can make it difficult to understand complex transaction patterns.
-
-FINAUSENTRY aims to address these challenges through centralized transaction monitoring, configurable risk indicators, investigation workflows, and AI-assisted insights.
-
-<<<<<<< HEAD
-## 1.2 Project Objectives
-
-- Monitor financial transactions.
-- Identify potentially suspicious activities.
-- Analyze unusual transaction patterns.
-- Assess potential fraud risks.
-- Support AML monitoring workflows.
-- Provide financial activity dashboards.
-- Maintain investigation and case records.
-- Integrate an AI chatbot for financial intelligence assistance.
-- Provide secure access through authentication and authorization.
-
-## 1.3 Functional Requirements
-
-| ID | Requirement | Description |
-|---|---|---|
-| FR-01 | User Authentication | Secure user login and logout |
-| FR-02 | User Management | Manage users and their roles |
-| FR-03 | Transaction Management | Store and manage financial transactions |
-| FR-04 | Transaction Monitoring | Monitor transaction activities |
-| FR-05 | Suspicious Detection | Identify transactions matching suspicious activity rules |
-| FR-06 | Risk Analysis | Categorize transactions based on risk indicators |
-| FR-07 | AML Monitoring | Support suspicious activity review |
-| FR-08 | Case Management | Create and manage investigation cases |
-| FR-09 | Dashboard | Display transaction and risk summaries |
-| FR-10 | AI Chatbot | Answer AML and financial crime-related questions |
-| FR-11 | Reporting | Generate monitoring and investigation summaries |
-
-## 1.4 Non-Functional Requirements
-
-| Category | Requirement |
-|---|---|
-| Security | Authentication, authorization, and data protection |
-| Performance | Efficient transaction processing |
-| Scalability | Architecture designed for future growth |
-| Reliability | Consistent processing and error handling |
-| Maintainability | Modular and organized code structure |
-| Usability | Simple and understandable user interface |
-| Data Integrity | Accurate and consistent financial records |
-| Auditability | Traceable monitoring and investigation activities |
-
-## 1.5 Proposed User Roles
-
-**1. Administrator**
-- Manage application users.
-- Assign roles and permissions.
-- Configure monitoring rules.
-- View system-level information.
-
-**2. Financial Analyst**
-- View financial transactions.
-- Review suspicious activity alerts.
-- Analyze risk indicators.
-- Create and manage investigation cases.
-
-**3. Compliance Officer**
-- Review investigation outcomes.
-- Monitor AML-related activities.
-- Examine compliance reports.
-- Review escalated cases.
-
-## 1.6 Scope of the Project
-
-**Included in the proposed scope:**
-- Transaction monitoring.
-- Suspicious activity detection.
-- Fraud risk analysis.
-- AML monitoring.
-- Dashboard and analytics.
-- User authentication and authorization.
-- Investigation management.
-- AI-powered financial chatbot.
-
-**Outside the initial scope:**
-- Direct banking infrastructure integration.
-- Automatic regulatory submission.
-- Autonomous fraud or criminality decisions.
-- Production-grade sanctions screening integrations.
-
-These may be considered in later development stages.
-
+ 
+## Table of Contents
+ 
+- [Features](#-features)
+- [Architecture](#-architecture)
+- [Tech Stack](#-tech-stack)
+- [Project Structure](#-project-structure)
+- [Getting Started](#-getting-started)
+- [Demo Accounts](#-demo-accounts)
+- [Configuration](#-configuration)
+- [Risk Scoring Engine](#-risk-scoring-engine)
+- [Roles and Permissions](#-roles-and-permissions)
+- [API Reference](#-api-reference)
+- [Running Tests](#-running-tests)
+- [Known Limitations](#-known-limitations)
+- [Roadmap](#-roadmap)
+- [License](#-license)
+ 
 ---
-
-# 🏗️ PHASE 2: SYSTEM DESIGN & ARCHITECTURE
-
-## 2.1 Proposed Technology Stack
-
-| Layer | Technology |
+ 
+## ✨ Features
+ 
+| Feature | Description |
 |---|---|
-| Backend | Java, Spring Boot |
-| Frontend | React.js, JavaScript |
-| Database | MySQL |
-| ORM | Hibernate, Spring Data JPA |
-| Security | Spring Security, JWT |
-| Communication | REST APIs |
-| AI Integration | LLM APIs, AI Chatbot |
-| Build Tool | Maven |
-| API Testing | Postman |
-| Version Control | Git, GitHub |
-
-## 2.2 High-Level System Architecture
-
-FINAUSENTRY will follow a layered architecture separating the user interface, business logic, security, data persistence, and AI services.
-
+| **Transaction screening** | Every new transaction is validated, scored and stored in one atomic operation |
+| **Configurable AML rules** | Thresholds, points and on/off switches are stored as data and can be changed without redeploying |
+| **Risk scoring** | Scores from 0 to 100 mapped to LOW, MEDIUM, HIGH and CRITICAL levels |
+| **Customer and account risk** | PEP status and frozen or under-review accounts raise the score |
+| **Alert queue** | Suspicious transactions create alerts that can be reviewed, dismissed or escalated |
+| **Investigation cases** | Cases are opened from alerts or transactions, with findings and SAR recommendations |
+| **KYC and accounts** | Customer profiles and accounts, with the ability to freeze or unfreeze accounts |
+| **Dashboard** | KPIs, risk distribution, status distribution and recent transactions |
+| **Compliance reports** | Summary JSON and CSV exports for transactions and cases |
+| **Audit trail** | Every significant action (screening, triage, rule changes, role changes, exports) is recorded |
+| **Role-based access** | Three roles enforced both in the URL rules and on individual methods |
+| **AI assistant** | Explains transactions and AML typologies; uses Google Gemini when configured, with a built-in fallback |
+ 
+---
+ 
+## 🏗️ Architecture
+ 
 ```mermaid
 flowchart TB
-    U["Administrator / Analyst / Compliance Officer"]
-    UI["React.js Frontend"]
-    API["Spring Boot REST APIs"]
-    SEC["Spring Security + JWT"]
-
-    MON["Transaction Monitoring"]
-    FRAUD["Fraud Risk Analysis"]
-    AML["AML Monitoring"]
-    CASE["Case Management"]
-    AI["AI Chatbot Service"]
-
-    DB[("MySQL Database")]
-    LLM["LLM Provider"]
-
+    U["Admin / Financial Analyst / Compliance Officer"]
+    UI["React Console (Vite, port 5173)"]
+    SEC["Spring Security + JWT filter"]
+    CTRL["REST Controllers /api/v1/**"]
+    SVC["Services (business rules, @Transactional, audit)"]
+    REPO["Spring Data JPA Repositories"]
+    DB[("H2 (default) or MySQL")]
+    LLM["Google Gemini (optional)"]
+ 
     U --> UI
-    UI --> API
-    API --> SEC
-    SEC --> MON
-    SEC --> FRAUD
-    SEC --> AML
-    SEC --> CASE
-    SEC --> AI
-
-    MON --> DB
-    FRAUD --> DB
-    AML --> DB
-    CASE --> DB
-    AI --> LLM
+    UI -->|"JSON + Bearer token"| SEC
+    SEC --> CTRL
+    CTRL --> SVC
+    SVC --> REPO
+    REPO --> DB
+    SVC -->|"AI assistant"| LLM
 ```
-
-## 2.3 Proposed Application Modules
-
-| Module | Responsibility |
-|---|---|
-| Authentication Module | User login and security |
-| User Management Module | User roles and permissions |
-| Transaction Module | Financial transaction records |
-| Monitoring Module | Transaction monitoring rules |
-| Fraud Detection Module | Risk indicators and scoring |
-| AML Module | AML review workflows |
-| Case Management Module | Investigation records and status |
-| Dashboard Module | Analytics and monitoring summaries |
-| AI Assistant Module | Natural-language financial assistance |
-| Reporting Module | Monitoring and investigation reports |
-
-## 2.4 Proposed Transaction Monitoring Workflow
-
+ 
+### Transaction screening flow
+ 
 ```mermaid
 flowchart TD
-    A["Transaction Input"] --> B["Transaction Validation"]
-    B --> C["Monitoring Rules"]
-    C --> D["Risk Assessment"]
-    D --> E{"Risk Threshold"}
-    E -->|Normal| F["Continue Monitoring"]
-    E -->|Potentially Suspicious| G["Generate Alert"]
-    G --> H["Create Investigation Case"]
-    H --> I["Analyst Review"]
-    I --> J["Investigation Outcome"]
-    J --> K["Monitoring Report"]
+    A["POST /api/v1/transactions"] --> B["Validate DTO and apply defaults"]
+    B --> C["Evaluate enabled monitoring rules"]
+    C --> D["Add account profile risk (PEP, frozen / under review)"]
+    D --> E{"Score"}
+    E -->|"0 - 34"| F["LOW: COMPLETED"]
+    E -->|"35 - 59"| G["MEDIUM: PENDING"]
+    E -->|"60 - 100"| H["HIGH / CRITICAL: FLAGGED"]
+    H --> I["Create alert"]
+    F --> J["Save transaction, risk assessment and audit entry"]
+    G --> J
+    I --> J
 ```
-
-## 2.5 Proposed Database Design
-
-Initial database entities:
-
-| Entity | Purpose |
-|---|---|
-| Users | Store user information |
-| Roles | Define user roles |
-| Customers | Store customer profiles |
-| Accounts | Maintain financial account information |
-| Transactions | Store transaction records |
-| MonitoringRules | Define suspicious activity rules |
-| RiskAssessments | Store risk evaluation results |
-| Alerts | Store flagged transaction alerts |
-| InvestigationCases | Maintain investigation records |
-| AuditLogs | Track important system activities |
-
-The final database schema, relationships, constraints, and indexes will be defined during detailed design.
-
-## 2.6 AI Chatbot Design
-
-The proposed AI chatbot will provide contextual assistance for financial monitoring and AML-related questions.
-
-**Planned capabilities:**
-- Explain suspicious transaction indicators.
-- Answer AML-related questions.
-- Explain common financial fraud patterns.
-- Summarize authorized transaction information.
-- Assist analysts in understanding risk assessments.
-
-AI-generated insights will be treated as decision support and will not independently determine whether a person has committed financial crime.
-
+ 
+### Investigation flow
+ 
+```mermaid
+flowchart LR
+    AL["Alert OPEN"] -->|"Review"| UR["UNDER_REVIEW"]
+    AL -->|"Dismiss"| DI["DISMISSED (transaction cleared)"]
+    AL -->|"Escalate"| CA["Investigation case OPEN"]
+    UR --> CA
+    CA -->|"Escalate / recommend SAR"| SAR["ESCALATED / SAR_FILED"]
+    SAR --> CL["CLOSED"]
+```
+ 
 ---
-
-# 📅 PHASE 3: PROJECT PLANNING & DEVELOPMENT STRATEGY
-
-## 3.1 Development Approach
-
-The project will follow an incremental development approach, where each module is designed, implemented, tested, and integrated progressively.
-
-## 3.2 Proposed Development Milestones
-
-| Stage | Development Activity | Expected Outcome |
+ 
+## 🧰 Tech Stack
+ 
+**Backend**
+- Java 21
+- Spring Boot 3.3.5 (Web, Data JPA, Security, Validation, Actuator)
+- JWT with jjwt 0.12 (HMAC-SHA256)
+- Hibernate / Spring Data JPA
+- H2 (development) and MySQL (optional production database)
+- JUnit 5 and MockMvc for tests
+- Maven
+ 
+**Frontend**
+- React 18 with Vite
+- Plain CSS in `index.css`
+- Fetch-based API client with automatic token header
+ 
+**AI**
+- Google Gemini REST API (`gemini-2.0-flash` by default), optional
+ 
+---
+ 
+## 📁 Project Structure
+ 
+```text
+FINAUSENTRY/
+├── backend/
+│   ├── pom.xml
+│   └── src/
+│       ├── main/
+│       │   ├── java/com/finausentry/
+│       │   │   ├── config/        # SecurityConfig, CorsConfig, DataInitializer
+│       │   │   ├── controller/    # REST endpoints
+│       │   │   ├── dto/           # Request and response objects
+│       │   │   ├── exception/     # Global error handling
+│       │   │   ├── model/         # JPA entities and enums
+│       │   │   ├── repository/    # Spring Data repositories
+│       │   │   ├── security/      # JWT service, filter, user details
+│       │   │   └── service/       # Service interfaces
+│       │   │       └── impl/      # Business logic
+│       │   └── resources/application.properties
+│       └── test/                  # Automated tests
+├── frontend/
+│   ├── index.html
+│   ├── package.json
+│   ├── vite.config.js
+│   └── src/
+│       ├── api/apiClient.js       # HTTP client and token handling
+│       ├── components/            # Overview, Transactions, Alerts, Cases, Customers, Rules, Admin/Audit, AI, Login
+│       ├── App.jsx                # Root component and state
+│       └── index.css
+├── database/
+│   └── schema.sql                 # MySQL table definitions
+├── LICENSE
+└── README.md
+```
+ 
+---
+ 
+## 🚀 Getting Started
+ 
+### Prerequisites
+ 
+- JDK 21
+- Maven 3.9+
+- Node.js 18+ and npm
+- MySQL 8 (optional; the default setup uses an in-memory H2 database)
+ 
+### 1. Start the backend
+ 
+```bash
+cd backend
+mvn spring-boot:run
+```
+ 
+The API runs at `http://localhost:8080`. On first start, the application creates the tables and seeds demo users, rules, customers, accounts, transactions, alerts and cases.
+ 
+### 2. Start the frontend
+ 
+```bash
+cd frontend
+npm install
+npm run dev
+```
+ 
+Open `http://localhost:5173`. Vite forwards every `/api` request to the backend on port 8080.
+ 
+### 3. Optional: use MySQL
+ 
+Create the schema, or let the application create it:
+ 
+```bash
+mysql -u root -p < database/schema.sql
+```
+ 
+Then in `backend/src/main/resources/application.properties`, comment out the H2 settings and uncomment the MySQL block:
+ 
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/finausentry_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+spring.datasource.username=root
+spring.datasource.password=${DB_PASSWORD}
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+spring.jpa.database-platform=org.hibernate.dialect.MySQLDialect
+```
+ 
+Keep credentials in environment variables, not in the file.
+ 
+### 4. H2 console (development only)
+ 
+Open `http://localhost:8080/h2-console` with JDBC URL `jdbc:h2:mem:finausentry_db`, user `sa` and an empty password.
+ 
+---
+ 
+## 👤 Demo Accounts
+ 
+These accounts are created by `DataInitializer` for local development only. Change or remove them before any shared or production deployment.
+ 
+| Username | Password | Role |
 |---|---|---|
-| 1 | Requirement Analysis | Finalized requirements |
-| 2 | System Design | Architecture and database design |
-| 3 | Backend Development | Core Spring Boot APIs |
-| 4 | Database Development | MySQL entities and relationships |
-| 5 | Frontend Development | React.js user interface |
-| 6 | Security Implementation | Authentication and authorization |
-| 7 | Monitoring Engine | Transaction monitoring and risk rules |
-| 8 | AML & Case Management | Investigation workflows |
-| 9 | AI Integration | Financial chatbot |
-| 10 | Testing | Functional, integration, and security testing |
-| 11 | Deployment Preparation | Deployment-ready application |
-
-## 3.3 Proposed Implementation Order
-
-**Step 1 – Foundation**
-- Create the backend and frontend projects.
-- Configure the database.
-- Establish the application architecture.
-
-**Step 2 – Core Application**
-- Develop user authentication.
-- Implement user and role management.
-- Create transaction management APIs.
-
-**Step 3 – Financial Intelligence**
-- Implement transaction monitoring rules.
-- Develop risk assessment logic.
-- Generate suspicious activity alerts.
-
-**Step 4 – AML Operations**
-- Develop investigation case management.
-- Implement analyst review workflows.
-- Add monitoring summaries and reports.
-
-**Step 5 – AI Integration**
-- Integrate an LLM provider.
-- Develop the AI chatbot interface.
-- Add controlled access to relevant financial information.
-
-**Step 6 – Quality & Deployment**
-- Perform application testing.
-- Review security controls.
-- Optimize performance.
-- Prepare deployment configuration.
-
-## 3.4 Testing Strategy
-
-| Testing Type | Purpose |
-|---|---|
-| Unit Testing | Validate individual business logic |
-| Integration Testing | Verify backend and database interactions |
-| API Testing | Validate REST endpoints |
-| UI Testing | Verify frontend functionality |
-| Security Testing | Identify common application vulnerabilities |
-| Performance Testing | Evaluate application responsiveness |
-
-## 3.5 Risk Assessment & Mitigation
-
-| Potential Risk | Proposed Mitigation |
-|---|---|
-| Incorrect suspicious activity detection | Configurable rules and validation |
-| Sensitive data exposure | Access control and encryption |
-| AI-generated inaccurate responses | Response validation and human review |
-| Database performance issues | Indexing and query optimization |
-| Unauthorized access | JWT and role-based authorization |
-| Integration failures | Error handling and service monitoring |
-
+| `admin` | `Admin@123` | ROLE_ADMIN |
+| `analyst1` | `Analyst@123` | ROLE_FINANCIAL_ANALYST |
+| `officer1` | `Officer@123` | ROLE_COMPLIANCE_OFFICER |
+ 
 ---
-
-# 🎯 Expected Project Outcome
-
-The expected outcome is a modular financial monitoring platform that brings together:
-
-- Financial transaction management.
-- Suspicious activity identification.
-- Fraud risk analysis.
-- AML investigation workflows.
-- Centralized dashboards and reporting.
-- Secure user management.
-- AI-powered financial assistance.
-
-The platform will be developed incrementally, with emphasis on security, explainability, maintainability, and future scalability.
-
+ 
+## ⚙️ Configuration
+ 
+| Property | Default | Purpose |
+|---|---|---|
+| `server.port` | `8080` | HTTP port |
+| `spring.datasource.url` | H2 in-memory | Database connection |
+| `spring.jpa.hibernate.ddl-auto` | `update` | Schema management (use `validate` with migrations in production) |
+| `finausentry.jwt.secret` | built-in value | HMAC signing key. **Override it with an environment variable** |
+| `finausentry.jwt.expiration-ms` | `86400000` (24 h) | Token lifetime |
+| `finausentry.ai.gemini-api-key` | empty | Enables Gemini. When empty, the built-in assistant answers |
+| `finausentry.ai.gemini-model` | `gemini-2.0-flash` | Gemini model name |
+ 
+Set secrets through environment variables, for example:
+ 
+```bash
+export FINAUSENTRY_JWT_SECRET="replace-with-a-long-random-value-of-at-least-32-bytes"
+export GEMINI_API_KEY="your-key"
+```
+ 
 ---
-
-## 📍 Current Project Status
-
-**Current Phase:** Requirement Analysis & Initial System Planning
-
-| Phase | Status |
-|---|---|
-| Phase 1 – Requirement Analysis | In Progress |
-| Phase 2 – System Design | Planned |
-| Phase 3 – Project Planning | Planned |
-| Phase 4 – Development | Upcoming |
-| Phase 5 – Testing & Deployment | Upcoming |
-
+ 
+## 📊 Risk Scoring Engine
+ 
+Each transaction starts at **5 points**. Enabled rules add points, account profile risk adds more, and the total is capped at **100**.
+ 
+| Rule code | Triggers when | Points |
+|---|---|---|
+| `RULE-CTR-10K` | Amount is at least 10,000 | 45 |
+| `RULE-STRUCTURING` | Amount is from 8,500 up to (not including) 10,000 | 35 |
+| `RULE-HIGH-RISK-GEO` | Source or destination is a monitored jurisdiction (KY, PA, VG, IR, KP, SY, MM) | 30 |
+| `RULE-WIRE-CHANNEL` | Transaction type is wire transfer or currency exchange | 25 |
+| `RULE-VELOCITY-1H` | The source account already has 3 or more transactions in the last hour | 25 |
+| KYC: PEP | Source or destination customer is a Politically Exposed Person | +20 |
+| Account status | Source or destination account is FROZEN or UNDER_REVIEW | +25 |
+ 
+| Score | Risk level | Transaction status | Alert |
+|---|---|---|---|
+| 0 – 34 | LOW | COMPLETED | No |
+| 35 – 59 | MEDIUM | PENDING | No |
+| 60 – 79 | HIGH | FLAGGED | Yes |
+| 80 – 100 | CRITICAL | FLAGGED | Yes |
+ 
+**Example:** a wire transfer of 12,000 between two domestic accounts scores 5 + 45 (CTR) + 25 (wire) = **75, HIGH**, and raises an alert.
+ 
+When no rules are enabled, the engine falls back to two built-in checks: an amount of 10,000 or more (+45) and a wire transfer (+25).
+ 
 ---
-
-## 👨‍💻 Project Vision
-
-FINAUSENTRY aims to explore how enterprise Java development, financial monitoring systems, and Artificial Intelligence can work together to support a smarter approach to financial crime detection and AML operations.
-
+ 
+## 🔐 Roles and Permissions
+ 
+| Area | ADMIN | FINANCIAL_ANALYST | COMPLIANCE_OFFICER |
+|---|:-:|:-:|:-:|
+| View dashboard, transactions, alerts, cases, customers, accounts | ✅ | ✅ | ✅ |
+| Screen transactions | ✅ | ✅ | ✅ |
+| Triage alerts | ✅ | ✅ | ✅ |
+| Create and update cases | ✅ | ✅ | ✅ |
+| Create customers and accounts | ✅ | ✅ | ❌ |
+| Freeze or unfreeze accounts | ✅ | ❌ | ✅ |
+| Change monitoring rules | ✅ | ❌ | ❌ |
+| Manage users (roles and status) | ✅ | ❌ | ❌ |
+| View audit log | ✅ | ❌ | ✅ |
+| Export compliance CSV reports | ✅ | ✅ | ✅ |
+ 
+Authentication uses a stateless JWT in the `Authorization: Bearer <token>` header. Each token carries the user ID, email and role.
+ 
+---
+ 
+## 📡 API Reference
+ 
+Base path: `/api/v1`. Responses use a common envelope: `{ "success": true, "message": "...", "data": ... }`.
+ 
+### Public
+ 
+| Method | Path | Description |
+|---|---|---|
+| POST | `/auth/login` | Returns a JWT for valid credentials |
+| POST | `/auth/register` | Creates a user |
+| GET | `/health` | Application health |
+| GET | `/system/status` | System status |
+ 
+### Authenticated
+ 
+| Method | Path | Description |
+|---|---|---|
+| GET | `/auth/me` | Current user profile |
+| GET | `/dashboard/summary` | Dashboard KPIs |
+| GET | `/transactions` | All transactions (newest first) |
+| GET | `/transactions/{id}` | One transaction |
+| GET | `/transactions/suspicious` | Suspicious transactions |
+| POST | `/transactions` | Screen and store a transaction |
+| GET | `/alerts?status=OPEN` | Alerts, optionally filtered by status |
+| GET | `/alerts/{id}` | One alert |
+| PATCH | `/alerts/{id}/status` | Triage an alert |
+| GET | `/cases?status=OPEN` | Cases, optionally filtered by status |
+| GET | `/cases/{id}` | One case |
+| POST | `/cases` | Open a case (ANALYST, OFFICER, ADMIN) |
+| PATCH | `/cases/{id}` | Update status, findings, priority or SAR recommendation |
+| GET | `/customers` | Customer KYC profiles |
+| POST | `/customers` | Create a customer (ADMIN, ANALYST) |
+| GET | `/accounts` | Accounts |
+| POST | `/accounts` | Create an account (ADMIN, ANALYST) |
+| PATCH | `/accounts/{id}/status` | Change account status (ADMIN, OFFICER) |
+| GET | `/risk-assessments` | Stored risk assessments |
+| GET | `/rules` | Monitoring rules |
+| PATCH | `/rules/{id}` | Update a rule (ADMIN) |
+| POST | `/ai/chat` | Ask the AML assistant |
+| GET | `/reports/summary` | Compliance summary (ADMIN, ANALYST, OFFICER) |
+| GET | `/reports/export/transactions.csv` | Transaction CSV export |
+| GET | `/reports/export/cases.csv` | Case and SAR CSV export |
+ 
+### Administration
+ 
+| Method | Path | Description |
+|---|---|---|
+| GET | `/users` | List users (ADMIN) |
+| PATCH | `/users/{id}/role` | Change a user's role (ADMIN) |
+| PATCH | `/users/{id}/status` | Activate or deactivate a user (ADMIN) |
+| GET | `/audit` | Recent audit log (ADMIN, COMPLIANCE_OFFICER) |
+ 
+### Example: screen a transaction
+ 
+```bash
+TOKEN=$(curl -s -X POST http://localhost:8080/api/v1/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"username":"analyst1","password":"Analyst@123"}' | jq -r '.data.token')
+ 
+curl -X POST http://localhost:8080/api/v1/transactions \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+        "sourceAccount": "ACC-CH-449102",
+        "destinationAccount": "ACC-KY-882310",
+        "sourceCountry": "CH",
+        "destinationCountry": "KY",
+        "amount": 84500.00,
+        "currency": "USD",
+        "transactionType": "WIRE_TRANSFER"
+      }'
+```
+ 
+---
+ 
+## 🧪 Running Tests
+ 
+```bash
+cd backend
+mvn test
+```
+ 
+The suite covers context loading, JWT generation and validation, high-risk wire detection and alert creation, clean payments, dashboard metrics, the AI assistant, 401 and 403 responses, admin-only CSV export, and PEP risk assessment.
+ 
+---
+ 
+## ⚠️ Known Limitations
+ 
+This is a learning and prototype project. It is not ready for production use. Known gaps:
+ 
+- Public registration accepts a role from the client. Registration should always create a basic role.
+- Transaction, dashboard and AI endpoints are reachable without authentication.
+- A default JWT signing secret is present in the source. It must be overridden.
+- The H2 console is enabled and frame protection is disabled.
+- Amounts are not converted to a common currency before threshold checks.
+- Sanctions screening is limited to a fixed list of jurisdictions.
+- The schema is managed by `ddl-auto=update`; no migration tool is used.
+ 
+---
+ 
+## 🗺️ Roadmap
+ 
+- [ ] Lock down public endpoints and fix role assignment at registration
+- [ ] Move secrets to environment variables and remove the default JWT secret
+- [ ] Add Flyway migrations and switch to schema validation
+- [ ] Add currency conversion before rule evaluation
+- [ ] Add refresh tokens and server-side token revocation
+- [ ] Add React component tests and end-to-end tests
+- [ ] Add pagination and filtering to list endpoints
+- [ ] Explore a machine-learning model that complements the explainable rules
+ 
+---
+ 
+## 📄 License
+ 
+This project is released under the terms of the [LICENSE](LICENSE) file.
+ 
+---
+ 
 <p align="center">
   <strong>FINAUSENTRY</strong><br/>
   Detect Financial Threats. Analyze Risk. Protect Financial Trust.
 </p>
-=======
-1.2 Project Objectives
-Monitor financial transactions.
-Identify potentially suspicious activities.
-Analyze unusual transaction patterns.
-Assess potential fraud risks.
-Support AML monitoring workflows.
-Provide financial activity dashboards.
-Maintain investigation and case records.
-Integrate an AI chatbot for financial intelligence assistance.
-Provide secure access through authentication and authorization.
-1.3 Functional Requirements
-ID	Requirement	Description
-FR-01	User Authentication	Secure user login and logout
-FR-02	User Management	Manage users and their roles
-FR-03	Transaction Management	Store and manage financial transactions
-FR-04	Transaction Monitoring	Monitor transaction activities
-FR-05	Suspicious Detection	Identify transactions matching suspicious activity rules
-FR-06	Risk Analysis	Categorize transactions based on risk indicators
-FR-07	AML Monitoring	Support suspicious activity review
-FR-08	Case Management	Create and manage investigation cases
-FR-09	Dashboard	Display transaction and risk summaries
-FR-10	AI Chatbot	Answer AML and financial crime-related questions
-FR-11	Reporting	Generate monitoring and investigation summaries
-1.4 Non-Functional Requirements
-Category	Requirement
-Security	Authentication, authorization, and data protection
-Performance	Efficient transaction processing
-Scalability	Architecture designed for future growth
-Reliability	Consistent processing and error handling
-Maintainability	Modular and organized code structure
-Usability	Simple and understandable user interface
-Data Integrity	Accurate and consistent financial records
-Auditability	Traceable monitoring and investigation activities
-1.5 Proposed User Roles
-1. Administrator
-
-Manage application users.
-Assign roles and permissions.
-Configure monitoring rules.
-View system-level information.
-2. Financial Analyst
-
-View financial transactions.
-Review suspicious activity alerts.
-Analyze risk indicators.
-Create and manage investigation cases.
-3. Compliance Officer
-
-Review investigation outcomes.
-Monitor AML-related activities.
-Examine compliance reports.
-Review escalated cases.
-1.6 Scope of the Project
-Included in the proposed scope:
-
-Transaction monitoring.
-Suspicious activity detection.
-Fraud risk analysis.
-AML monitoring.
-Dashboard and analytics.
-User authentication and authorization.
-Investigation management.
-AI-powered financial chatbot.
-Outside the initial scope:
-
-Direct banking infrastructure integration.
-Automatic regulatory submission.
-Autonomous fraud or criminality decisions.
-Production-grade sanctions screening integrations.
-These may be considered in later development stages.
-
-🏗️ PHASE 2: SYSTEM DESIGN & ARCHITECTURE
-2.1 Proposed Technology Stack
-Layer	Technology
-Backend	Java, Spring Boot
-Frontend	React.js, JavaScript
-Database	MySQL
-ORM	Hibernate, Spring Data JPA
-Security	Spring Security, JWT
-Communication	REST APIs
-AI Integration	LLM APIs, AI Chatbot
-Build Tool	Maven
-API Testing	Postman
-Version Control	Git, GitHub
-2.2 High-Level System Architecture
-FINAUSENTRY will follow a layered architecture separating the user interface, business logic, security, data persistence, and AI services.
-
-Loading
-2.3 Proposed Application Modules
-Module	Responsibility
-Authentication Module	User login and security
-User Management Module	User roles and permissions
-Transaction Module	Financial transaction records
-Monitoring Module	Transaction monitoring rules
-Fraud Detection Module	Risk indicators and scoring
-AML Module	AML review workflows
-Case Management Module	Investigation records and status
-Dashboard Module	Analytics and monitoring summaries
-AI Assistant Module	Natural-language financial assistance
-Reporting Module	Monitoring and investigation reports
-2.4 Proposed Transaction Monitoring Workflow
-Loading
-2.5 Proposed Database Design
-Initial database entities:
-
-Entity	Purpose
-Users	Store user information
-Roles	Define user roles
-Customers	Store customer profiles
-Accounts	Maintain financial account information
-Transactions	Store transaction records
-MonitoringRules	Define suspicious activity rules
-RiskAssessments	Store risk evaluation results
-Alerts	Store flagged transaction alerts
-InvestigationCases	Maintain investigation records
-AuditLogs	Track important system activities
-The final database schema, relationships, constraints, and indexes will be defined during detailed design.
-
-2.6 AI Chatbot Design
-The proposed AI chatbot will provide contextual assistance for financial monitoring and AML-related questions.
-
-Planned capabilities:
-
-Explain suspicious transaction indicators.
-Answer AML-related questions.
-Explain common financial fraud patterns.
-Summarize authorized transaction information.
-Assist analysts in understanding risk assessments.
-AI-generated insights will be treated as decision support and will not independently determine whether a person has committed financial crime.
-
-📅 PHASE 3: PROJECT PLANNING & DEVELOPMENT STRATEGY
-3.1 Development Approach
-The project will follow an incremental development approach, where each module is designed, implemented, tested, and integrated progressively.
-
-3.2 Proposed Development Milestones
-Stage	Development Activity	Expected Outcome
-1	Requirement Analysis	Finalized requirements
-2	System Design	Architecture and database design
-3	Backend Development	Core Spring Boot APIs
-4	Database Development	MySQL entities and relationships
-5	Frontend Development	React.js user interface
-6	Security Implementation	Authentication and authorization
-7	Monitoring Engine	Transaction monitoring and risk rules
-8	AML & Case Management	Investigation workflows
-9	AI Integration	Financial chatbot
-10	Testing	Functional, integration, and security testing
-11	Deployment Preparation	Deployment-ready application
-3.3 Proposed Implementation Order
-Step 1 – Foundation
-
-Create the backend and frontend projects.
-Configure the database.
-Establish the application architecture.
-Step 2 – Core Application
-
-Develop user authentication.
-Implement user and role management.
-Create transaction management APIs.
-Step 3 – Financial Intelligence
-
-Implement transaction monitoring rules.
-Develop risk assessment logic.
-Generate suspicious activity alerts.
-Step 4 – AML Operations
-
-Develop investigation case management.
-Implement analyst review workflows.
-Add monitoring summaries and reports.
-Step 5 – AI Integration
-
-Integrate an LLM provider.
-Develop the AI chatbot interface.
-Add controlled access to relevant financial information.
-Step 6 – Quality & Deployment
-
-Perform application testing.
-Review security controls.
-Optimize performance.
-Prepare deployment configuration.
-3.4 Testing Strategy
-Testing Type	Purpose
-Unit Testing	Validate individual business logic
-Integration Testing	Verify backend and database interactions
-API Testing	Validate REST endpoints
-UI Testing	Verify frontend functionality
-Security Testing	Identify common application vulnerabilities
-Performance Testing	Evaluate application responsiveness
-3.5 Risk Assessment & Mitigation
-Potential Risk	Proposed Mitigation
-Incorrect suspicious activity detection	Configurable rules and validation
-Sensitive data exposure	Access control and encryption
-AI-generated inaccurate responses	Response validation and human review
-Database performance issues	Indexing and query optimization
-Unauthorized access	JWT and role-based authorization
-Integration failures	Error handling and service monitoring
-🎯 Expected Project Outcome
-The expected outcome is a modular financial monitoring platform that brings together:
-
-Financial transaction management.
-Suspicious activity identification.
-Fraud risk analysis.
-AML investigation workflows.
-Centralized dashboards and reporting.
-Secure user management.
-AI-powered financial assistance.
-The platform will be developed incrementally, with emphasis on security, explainability, maintainability, and future scalability.
-
-📍 Current Project Status
-Current Phase: Requirement Analysis & Initial System Planning
-
-Phase	Status
-Phase 1 – Requirement Analysis	In Progress
-Phase 2 – System Design	Planned
-Phase 3 – Project Planning	Planned
-Phase 4 – Development	Upcoming
-Phase 5 – Testing & Deployment	Upcoming
-👨‍💻 Project Vision
-FINAUSENTRY aims to explore how enterprise Java development, financial monitoring systems, and Artificial Intelligence can work together to support a smarter approach to financial crime detection and AML operations.
-
-FINAUSENTRY
-Detect Financial Threats. Analyze Risk. Protect Financial Trust
->>>>>>> ab5a06a (Backend and Frontend part added)
+ 
